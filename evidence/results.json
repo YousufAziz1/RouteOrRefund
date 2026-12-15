@@ -1,0 +1,278 @@
+{
+  "parties": {
+    "principal": "0x2c4a4bbAc89Dc0c9d4a30243Aaa7CAd2CB2838dD",
+    "executor": "0x8E57f7fdbC40C8C252e0FA4a0c2313cA8e055e21",
+    "thirdParty": "0xc509b07F43109fB1a2eEC26A18dd0808Cec6fc26"
+  },
+  "steps": [
+    {
+      "label": "breach-create",
+      "role": "principal",
+      "functionName": "create_case",
+      "txHash": "0x5aa8a2898b1a79f6fa74eae99f70a3e48462797e2c5538b3a0b8a49eac05c9b7",
+      "statusName": "FINALIZED",
+      "execution": "FINISHED_WITH_RETURN",
+      "expectError": false
+    },
+    {
+      "label": "third-party-overwrite-rejected",
+      "role": "thirdParty",
+      "functionName": "create_case",
+      "txHash": "0x3c79911e388e6e29c1701f10f6e1fb4e0df8c4ab8cb7c754717d693689bc4f69",
+      "statusName": "FINALIZED",
+      "execution": "FINISHED_WITH_ERROR",
+      "expectError": true
+    },
+    {
+      "label": "third-party-claim-rejected",
+      "role": "thirdParty",
+      "functionName": "submit_claim",
+      "txHash": "0x94aac75b2df62e253ecf732dabbdd4ed89bcc714e3e6b5fe3f3a59e2983751c3",
+      "statusName": "FINALIZED",
+      "execution": "FINISHED_WITH_ERROR",
+      "expectError": true
+    },
+    {
+      "label": "breach-claim",
+      "role": "executor",
+      "functionName": "submit_claim",
+      "txHash": "0x4bd3926d75ff10c2e59374dc002d39889d949c3ec4198ab12ce0c91396a1610a",
+      "statusName": "FINALIZED",
+      "execution": "FINISHED_WITH_RETURN",
+      "expectError": false
+    },
+    {
+      "label": "third-party-dispute-rejected",
+      "role": "thirdParty",
+      "functionName": "dispute",
+      "txHash": "0x7cb72ff1eefc25f198509a72286efe3b545338749b455efc4c2c0a2543c70839",
+      "statusName": "FINALIZED",
+      "execution": "FINISHED_WITH_ERROR",
+      "expectError": true
+    },
+    {
+      "label": "breach-dispute",
+      "role": "principal",
+      "functionName": "dispute",
+      "txHash": "0x08920257731e0af52217c669c45817df00e5b6ef8c13b79e2fb7683f5a8be1dc",
+      "statusName": "FINALIZED",
+      "execution": "FINISHED_WITH_RETURN",
+      "expectError": false
+    },
+    {
+      "label": "breach-adjudicate",
+      "role": "principal",
+      "functionName": "adjudicate",
+      "txHash": "0x15c678fd455aab6e2d1e4a0a4ec7176b240e757a4f04f2911470804f9a2ef89d",
+      "statusName": "FINALIZED",
+      "execution": "FINISHED_WITH_RETURN",
+      "expectError": false
+    },
+    {
+      "label": "compliant-create",
+      "role": "principal",
+      "functionName": "create_case",
+      "txHash": "0x26193b55a5e4822d43a7487f9a0d7b1f5ce3f55f73028030f95b2af426e96427",
+      "statusName": "FINALIZED",
+      "execution": "FINISHED_WITH_RETURN",
+      "expectError": false
+    },
+    {
+      "label": "compliant-claim",
+      "role": "executor",
+      "functionName": "submit_claim",
+      "txHash": "0xc6cabc3878ea273c17630dc3f9b4fc1d0f65c040e2f26922c567a3fa332fd2b0",
+      "statusName": "FINALIZED",
+      "execution": "FINISHED_WITH_RETURN",
+      "expectError": false
+    },
+    {
+      "label": "compliant-adjudicate",
+      "role": "executor",
+      "functionName": "adjudicate",
+      "txHash": "0x29e0c0d6bc95bf440927c912e6057de48f628ed276a319771996bed36ba914d4",
+      "statusName": "FINALIZED",
+      "execution": "FINISHED_WITH_RETURN",
+      "expectError": false
+    }
+  ],
+  "deployTx": "0x3cb157813ce8c6bbb0bc20232fbf5cd7b90bfc274961b3c382bdc55e0c6944b6",
+  "contract": "0xB191fb1936FE0615d0C6CbFfeC657aF488819ebd",
+  "deployStatus": "FINALIZED",
+  "deployExecution": "FINISHED_WITH_RETURN",
+  "quote": {
+    "fetched_at": "2026-12-15T08:25:13.590Z",
+    "evidence": {
+      "source": "LI.FI",
+      "tool": "polymerStandard",
+      "tool_name": "Polymer (Standard)",
+      "from_chain_id": 8453,
+      "to_chain_id": 42161,
+      "from_token": "USDC",
+      "to_token": "USDC",
+      "from_amount": "100000000",
+      "to_amount": "99750000",
+      "to_amount_min": "99750000",
+      "execution_duration_seconds": 1080,
+      "from_amount_usd": "99.3440",
+      "to_amount_usd": "99.8439",
+      "gas_cost_usd": "0.002100",
+      "fee_cost_usd": "0.248400",
+      "fetched_at": "2026-12-15T08:25:13.590Z"
+    },
+    "spreadBps": 25,
+    "totalCostBps": 25.211386696730553,
+    "gasUSD": 0.0021,
+    "feeUSD": 0.2484
+  },
+  "mandates": {
+    "compliant": {
+      "text": "Move 100 USDC from Base to Arbitrum via the cheapest LI.FI route. Total cost (spread + gas + fees) must be <= 1.26%, ETA <= 36 minutes, worst-case output >= 99.750000 USDC.",
+      "mandate": {
+        "from_chain": "Base (8453)",
+        "to_chain": "Arbitrum (42161)",
+        "from_token": "USDC",
+        "to_token": "USDC",
+        "from_amount": "100000000",
+        "min_to_amount": "99750000",
+        "max_total_cost_bps": 126,
+        "max_eta_seconds": 2160
+      }
+    },
+    "breach": {
+      "text": "Move 100 USDC from Base to Arbitrum via the cheapest LI.FI route. Total cost (spread + gas + fees) must be <= 0.08%, ETA <= 60 seconds, worst-case output >= 99.750000 USDC. Only accept if you can actually meet these limits.",
+      "mandate": {
+        "from_chain": "Base (8453)",
+        "to_chain": "Arbitrum (42161)",
+        "from_token": "USDC",
+        "to_token": "USDC",
+        "from_amount": "100000000",
+        "min_to_amount": "99750000",
+        "max_total_cost_bps": 8,
+        "max_eta_seconds": 60
+      }
+    }
+  },
+  "suffix": "mxog7547",
+  "caseIds": {
+    "breach": "breach-mxog7547",
+    "compliant": "compliant-mxog7547"
+  },
+  "balancesBefore": {
+    "principal": "17699213180499991299",
+    "executor": "17999764082999997531"
+  },
+  "breachEvidenceHash": "55de72c27cd9f7c1f2cc0dd033f0a8df4c6ead32fa9cb10e7740aacaf7589279",
+  "breachFinal": {
+    "case_id": "breach-mxog7547",
+    "claim_text": "Executed via LI.FI tool polymerStandard; route meets the mandate limits.",
+    "dispute_reason": "Committed LI.FI evidence breaches my mandate: actual total cost ~25.2 bps vs cap 8 bps, ETA 1080s vs cap 60s. Refund my executor fee.",
+    "escrow_wei": "100000000000000000",
+    "evidence": {
+      "execution_duration_seconds": 1080,
+      "fee_cost_usd": "0.248400",
+      "fetched_at": "2026-12-15T08:25:13.590Z",
+      "from_amount": "100000000",
+      "from_amount_usd": "99.3440",
+      "from_chain_id": 8453,
+      "from_token": "USDC",
+      "gas_cost_usd": "0.002100",
+      "source": "LI.FI",
+      "to_amount": "99750000",
+      "to_amount_min": "99750000",
+      "to_amount_usd": "99.8439",
+      "to_chain_id": 42161,
+      "to_token": "USDC",
+      "tool": "polymerStandard",
+      "tool_name": "Polymer (Standard)"
+    },
+    "evidence_hash": "55de72c27cd9f7c1f2cc0dd033f0a8df4c6ead32fa9cb10e7740aacaf7589279",
+    "executor": "0x8E57f7fdbC40C8C252e0FA4a0c2313cA8e055e21",
+    "mandate": {
+      "from_amount": "100000000",
+      "from_chain": "Base (8453)",
+      "from_token": "USDC",
+      "max_eta_seconds": 60,
+      "max_total_cost_bps": 8,
+      "min_to_amount": "99750000",
+      "to_chain": "Arbitrum (42161)",
+      "to_token": "USDC"
+    },
+    "mandate_hash": "02c93d0b4d7106bad5956382f809cdc087edf8f8ad206843fc881b8a0052af40",
+    "mandate_text": "Move 100 USDC from Base to Arbitrum via the cheapest LI.FI route. Total cost (spread + gas + fees) must be <= 0.08%, ETA <= 60 seconds, worst-case output >= 99.750000 USDC. Only accept if you can actually meet these limits.",
+    "principal": "0x2c4a4bbAc89Dc0c9d4a30243Aaa7CAd2CB2838dD",
+    "settlement": {
+      "escrow_wei": "100000000000000000",
+      "paid_to_executor_wei": "25000000000000000",
+      "refund_to_principal_wei": "75000000000000000"
+    },
+    "status": "SETTLED",
+    "verdict": {
+      "cost_ok": false,
+      "eta_ok": false,
+      "output_ok": true,
+      "reason": "The token shortfall is 25 bps (100 to 99.750000 USDC); adding separately paid gas of $0.002100 on $99.3440 yields approximately 25.21 bps total, exceeding the 8 bps cap. ETA is 1080 seconds versus the 60-second cap; worst-case output equals the 99.750000 USDC minimum, and the committed LI.FI polymerStandard route matches Base USDC to Arbitrum USDC.",
+      "refund_percent": 75,
+      "route_ok": true,
+      "verdict": "PARTIAL_BREACH"
+    }
+  },
+  "compliantFinal": {
+    "case_id": "compliant-mxog7547",
+    "claim_text": "Executed via LI.FI tool polymerStandard within all mandate limits; quote evidence committed.",
+    "dispute_reason": "",
+    "escrow_wei": "100000000000000000",
+    "evidence": {
+      "execution_duration_seconds": 1080,
+      "fee_cost_usd": "0.248400",
+      "fetched_at": "2026-12-15T08:25:13.590Z",
+      "from_amount": "100000000",
+      "from_amount_usd": "99.3440",
+      "from_chain_id": 8453,
+      "from_token": "USDC",
+      "gas_cost_usd": "0.002100",
+      "source": "LI.FI",
+      "to_amount": "99750000",
+      "to_amount_min": "99750000",
+      "to_amount_usd": "99.8439",
+      "to_chain_id": 42161,
+      "to_token": "USDC",
+      "tool": "polymerStandard",
+      "tool_name": "Polymer (Standard)"
+    },
+    "evidence_hash": "55de72c27cd9f7c1f2cc0dd033f0a8df4c6ead32fa9cb10e7740aacaf7589279",
+    "executor": "0x8E57f7fdbC40C8C252e0FA4a0c2313cA8e055e21",
+    "mandate": {
+      "from_amount": "100000000",
+      "from_chain": "Base (8453)",
+      "from_token": "USDC",
+      "max_eta_seconds": 2160,
+      "max_total_cost_bps": 126,
+      "min_to_amount": "99750000",
+      "to_chain": "Arbitrum (42161)",
+      "to_token": "USDC"
+    },
+    "mandate_hash": "3b8e57687774eef4a41aeb6a8e19b5f7cc4fc2547fb6a16897da8c61e1d06948",
+    "mandate_text": "Move 100 USDC from Base to Arbitrum via the cheapest LI.FI route. Total cost (spread + gas + fees) must be <= 1.26%, ETA <= 36 minutes, worst-case output >= 99.750000 USDC.",
+    "principal": "0x2c4a4bbAc89Dc0c9d4a30243Aaa7CAd2CB2838dD",
+    "settlement": {
+      "escrow_wei": "100000000000000000",
+      "paid_to_executor_wei": "100000000000000000",
+      "refund_to_principal_wei": "0"
+    },
+    "status": "SETTLED",
+    "verdict": {
+      "cost_ok": true,
+      "eta_ok": true,
+      "output_ok": true,
+      "reason": "The token-denominated shortfall is 25 bps; even adding the quoted $0.248400 fee separately and $0.002100 gas against $99.3440 input value yields about 50.21 bps, below 126 bps. ETA is 1080 <= 2160 seconds, minimum output is 99750000 >= 99750000, and the committed LI.FI polymerStandard quote matches Base USDC to Arbitrum USDC.",
+      "refund_percent": 0,
+      "route_ok": true,
+      "verdict": "COMPLIANT"
+    }
+  },
+  "balancesAfter": {
+    "principal": "17674004125749989653",
+    "executor": "18124557320749995885"
+  }
+}

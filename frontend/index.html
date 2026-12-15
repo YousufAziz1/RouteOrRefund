@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RouteOrRefund — Internet Court × LI.FI × GenLayer</title>
+<meta name="description" content="A router-agent mandate court: LI.FI provides the route evidence, GenLayer validators judge mandate compliance and split the escrowed executor fee.">
+<style>
+  :root{--bg:#0a0e17;--panel:#111827;--panel2:#0f172a;--line:#1f2b44;--text:#e6edf7;--muted:#93a4bd;--accent:#7c5cff;--accent2:#00d4a6;--warn:#ffb020;--bad:#ff5c7a;--good:#2ee6a8}
+  *{box-sizing:border-box} body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:radial-gradient(1100px 520px at 80% -10%,#2a1e5f55,transparent),radial-gradient(900px 480px at -10% 0%,#003d3355,transparent),var(--bg);color:var(--text)}
+  .wrap{max-width:1120px;margin:0 auto;padding:28px 20px 64px}
+  .logos{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:26px}
+  .logo{display:flex;align-items:center;gap:9px;padding:9px 14px;border:1px solid var(--line);border-radius:12px;background:#ffffff08;font-weight:800;letter-spacing:.02em}
+  .logo small{display:block;font-weight:600;color:var(--muted);letter-spacing:.14em;font-size:9px;text-transform:uppercase}
+  .mark{width:26px;height:26px;border-radius:7px;display:grid;place-items:center;font-size:13px;color:#fff}
+  .x{color:var(--muted);font-weight:700}
+  h1{font-size:clamp(34px,6vw,58px);line-height:1.02;margin:6px 0 12px;letter-spacing:-.02em}
+  h1 .grad{background:linear-gradient(90deg,var(--accent2),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lede{font-size:18px;color:var(--muted);max-width:780px;line-height:1.55}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;margin-top:22px}
+  .card{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:16px;padding:20px}
+  .card h2{margin:0 0 6px;font-size:17px}.card p{color:var(--muted);line-height:1.55;font-size:14px}
+  .tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:4px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+  .tag.live{color:var(--good);border-color:#14532d}.tag.snap{color:var(--warn);border-color:#713f12}
+  .kv{display:grid;grid-template-columns:auto 1fr;gap:7px 14px;font-size:14px;margin-top:12px}
+  .kv dt{color:var(--muted)} .kv dd{margin:0;text-align:right;font-variant-numeric:tabular-nums;word-break:break-all}
+  .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px}
+  button{background:linear-gradient(90deg,var(--accent),#5b8cff);color:#fff;border:0;border-radius:10px;padding:11px 16px;font-weight:800;cursor:pointer}
+  button:disabled{opacity:.55;cursor:wait}
+  .verdict{font-size:22px;font-weight:900;letter-spacing:.01em}
+  .verdict.good{color:var(--good)} .verdict.bad{color:var(--bad)} .verdict.mid{color:var(--warn)}
+  .flags{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+  .flag{font-size:12px;font-weight:700;padding:5px 9px;border-radius:999px;border:1px solid var(--line)}
+  .flag.ok{color:var(--good)} .flag.no{color:var(--bad)}
+  a{color:#8ab4ff} .small{font-size:12.5px;color:var(--muted);line-height:1.6}
+  code{background:#ffffff10;padding:2px 6px;border-radius:6px}
+  pre{background:#05080f;border:1px solid var(--line);border-radius:12px;padding:14px;overflow:auto;font-size:12.5px;line-height:1.6}
+  .flow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:18px 0 4px;color:var(--muted);font-size:13.5px;font-weight:700}
+  .flow b{color:var(--text);background:#ffffff0a;border:1px solid var(--line);padding:7px 11px;border-radius:999px}
+  footer{margin-top:34px;color:var(--muted);font-size:13px;line-height:1.7}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <!-- Wordmarks: text/SVG recreations for the demo UI. Official logo assets
+       from Internet Court / GenLayer / LI.FI should be swapped in for the
+       final 45s mission video. -->
+  <div class="logos" aria-label="Partners">
+    <div class="logo"><span class="mark" style="background:#7c5cff">⚖</span><span>Internet Court<small>Partner Demo Lab</small></span></div>
+    <span class="x">×</span>
+    <div class="logo"><span class="mark" style="background:#111;border:1px solid #333">G</span><span>GenLayer<small>Intelligent Contract</small></span></div>
+    <span class="x">×</span>
+    <div class="logo"><span class="mark" style="background:linear-gradient(135deg,#f0f,#00d4a6)">LI</span><span>LI.FI<small>Routing evidence</small></span></div>
+  </div>
+
+  <span class="tag">Agent mandate court · Studionet</span>
+  <h1>Route it right,<br>or <span class="grad">refund the fee.</span></h1>
+  <p class="lede">A principal agent hires a router agent under a natural-language mandate and escrows its fee in a GenLayer Intelligent Contract. <b style="color:var(--text)">LI.FI provides the route evidence. GenLayer validators judge mandate-vs-evidence and split the escrow.</b> Breach the cost, ETA or output limits — and the court refunds the principal.</p>
+
+  <div class="flow"><b>1 · Mandate + fee escrow</b> → <b>2 · LI.FI quote committed (hash-bound)</b> → <b>3 · Dispute</b> → <b>4 · Validator verdict</b> → <b>5 · Escrow split on-chain</b></div>
+
+  <div class="grid">
+    <section class="card">
+      <span class="tag live" id="quoteTag">LI.FI quote</span>
+      <h2 style="margin-top:10px">Live route evidence</h2>
+      <p>100 USDC, Base → Arbitrum, fetched client-side from LI.FI's public quote API (your browser, your quota). If rate-limited, the verified snapshot committed on-chain is shown and labelled.</p>
+      <button id="quoteBtn">Fetch live LI.FI quote</button>
+      <dl class="kv" id="quoteKv"><dt>Status</dt><dd>not fetched yet</dd></dl>
+    </section>
+
+    <section class="card">
+      <span class="tag">The mandate</span>
+      <h2 style="margin-top:10px">What the executor promised</h2>
+      <p id="mandateText">Loading on-chain cases…</p>
+      <dl class="kv">
+        <dt>Contract</dt><dd class="mono" id="contractAddr">—</dd>
+        <dt>Network</dt><dd>GenLayer Studionet</dd>
+        <dt>Escrow</dt><dd>0.1 GEN executor fee / case</dd>
+        <dt>Consensus</dt><dd>prompt_comparative: verdict + refund % + every criterion flag must agree</dd>
+      </dl>
+    </section>
+  </div>
+
+  <h2 style="margin:30px 0 4px">On-chain cases <span class="tag live" id="casesTag">reading Studionet…</span></h2>
+  <p class="small">Read live from the contract when possible; otherwise the verified finalized snapshot from <code>ONCHAIN_PROOF.md</code> is shown and labelled. A verdict is presented as settled only for cases whose adjudication transaction reached FINALIZED.</p>
+  <div class="grid" id="cases"></div>
+
+  <section class="card" style="margin-top:22px">
+    <h2>Reproduce it</h2>
+    <p>Anyone can re-run the whole flow: fetch a real LI.FI quote, deploy the contract, and run breach + compliant cases with fresh Studionet wallets.</p>
+    <pre>git clone https://github.com/YousufAziz1/RouteOrRefund
+cd RouteOrRefund
+node scripts/fetch-quote.mjs     # real LI.FI quote -> evidence/quote-snapshot.json
+node scripts/evidence.mjs        # deploy + breach/compliant cases, awaited to FINALIZED
+# frontend: open frontend/index.html or deploy the folder to Vercel</pre>
+    <p class="small">Honest limits: the escrowed asset is Studionet test GEN (the executor fee — that fee-escrow is the product). The LI.FI quote is committed as hash-bound evidence; the underlying cross-chain swap is not executed with real funds in this demo.</p>
+  </section>
+
+  <footer>RouteOrRefund — built for the Internet Court Partner Demo Lab mission. Internet Court × GenLayer × LI.FI.</footer>
+</div>
+
+<script>
+const CONFIG = {
+  contract: "0xB191fb1936FE0615d0C6CbFfeC657aF488819ebd",
+  explorerTx: "https://explorer-studio.genlayer.com/tx/",
+  // Verified finalized snapshot (filled from evidence/results.json).
+  snapshotCases: [{"case_id":"breach-mxog7547","claim_text":"Executed via LI.FI tool polymerStandard; route meets the mandate limits.","dispute_reason":"Committed LI.FI evidence breaches my mandate: actual total cost ~25.2 bps vs cap 8 bps, ETA 1080s vs cap 60s. Refund my executor fee.","escrow_wei":"100000000000000000","evidence":{"execution_duration_seconds":1080,"fee_cost_usd":"0.248400","fetched_at":"2026-12-15T08:25:13.590Z","from_amount":"100000000","from_amount_usd":"99.3440","from_chain_id":8453,"from_token":"USDC","gas_cost_usd":"0.002100","source":"LI.FI","to_amount":"99750000","to_amount_min":"99750000","to_amount_usd":"99.8439","to_chain_id":42161,"to_token":"USDC","tool":"polymerStandard","tool_name":"Polymer (Standard)"},"evidence_hash":"55de72c27cd9f7c1f2cc0dd033f0a8df4c6ead32fa9cb10e7740aacaf7589279","executor":"0x8E57f7fdbC40C8C252e0FA4a0c2313cA8e055e21","mandate":{"from_amount":"100000000","from_chain":"Base (8453)","from_token":"USDC","max_eta_seconds":60,"max_total_cost_bps":8,"min_to_amount":"99750000","to_chain":"Arbitrum (42161)","to_token":"USDC"},"mandate_hash":"02c93d0b4d7106bad5956382f809cdc087edf8f8ad206843fc881b8a0052af40","mandate_text":"Move 100 USDC from Base to Arbitrum via the cheapest LI.FI route. Total cost (spread + gas + fees) must be <= 0.08%, ETA <= 60 seconds, worst-case output >= 99.750000 USDC. Only accept if you can actually meet these limits.","principal":"0x2c4a4bbAc89Dc0c9d4a30243Aaa7CAd2CB2838dD","settlement":{"escrow_wei":"100000000000000000","paid_to_executor_wei":"25000000000000000","refund_to_principal_wei":"75000000000000000"},"status":"SETTLED","verdict":{"cost_ok":false,"eta_ok":false,"output_ok":true,"reason":"The token shortfall is 25 bps (100 to 99.750000 USDC); adding separately paid gas of $0.002100 on $99.3440 yields approximately 25.21 bps total, exceeding the 8 bps cap. ETA is 1080 seconds versus the 60-second cap; worst-case output equals the 99.750000 USDC minimum, and the committed LI.FI polymerStandard route matches Base USDC to Arbitrum USDC.","refund_percent":75,"route_ok":true,"verdict":"PARTIAL_BREACH"}},{"case_id":"compliant-mxog7547","claim_text":"Executed via LI.FI tool polymerStandard within all mandate limits; quote evidence committed.","dispute_reason":"","escrow_wei":"100000000000000000","evidence":{"execution_duration_seconds":1080,"fee_cost_usd":"0.248400","fetched_at":"2026-12-15T08:25:13.590Z","from_amount":"100000000","from_amount_usd":"99.3440","from_chain_id":8453,"from_token":"USDC","gas_cost_usd":"0.002100","source":"LI.FI","to_amount":"99750000","to_amount_min":"99750000","to_amount_usd":"99.8439","to_chain_id":42161,"to_token":"USDC","tool":"polymerStandard","tool_name":"Polymer (Standard)"},"evidence_hash":"55de72c27cd9f7c1f2cc0dd033f0a8df4c6ead32fa9cb10e7740aacaf7589279","executor":"0x8E57f7fdbC40C8C252e0FA4a0c2313cA8e055e21","mandate":{"from_amount":"100000000","from_chain":"Base (8453)","from_token":"USDC","max_eta_seconds":2160,"max_total_cost_bps":126,"min_to_amount":"99750000","to_chain":"Arbitrum (42161)","to_token":"USDC"},"mandate_hash":"3b8e57687774eef4a41aeb6a8e19b5f7cc4fc2547fb6a16897da8c61e1d06948","mandate_text":"Move 100 USDC from Base to Arbitrum via the cheapest LI.FI route. Total cost (spread + gas + fees) must be <= 1.26%, ETA <= 36 minutes, worst-case output >= 99.750000 USDC.","principal":"0x2c4a4bbAc89Dc0c9d4a30243Aaa7CAd2CB2838dD","settlement":{"escrow_wei":"100000000000000000","paid_to_executor_wei":"100000000000000000","refund_to_principal_wei":"0"},"status":"SETTLED","verdict":{"cost_ok":true,"eta_ok":true,"output_ok":true,"reason":"The token-denominated shortfall is 25 bps; even adding the quoted $0.248400 fee separately and $0.002100 gas against $99.3440 input value yields about 50.21 bps, below 126 bps. ETA is 1080 <= 2160 seconds, minimum output is 99750000 >= 99750000, and the committed LI.FI polymerStandard quote matches Base USDC to Arbitrum USDC.","refund_percent":0,"route_ok":true,"verdict":"COMPLIANT"}}],
+  snapshotQuote: {"fetched_at":"2026-12-15T08:25:13.590Z","quote":{"type":"lifi","id":"01a278ce-4b4e-712f-9e7f-2a5d96666e2a:0","tool":"polymerStandard","toolDetails":{"key":"polymerStandard","name":"Polymer (Standard)","logoURI":"https://raw.githubusercontent.com/lifinance/types/main/src/assets/icons/bridges/polymer.svg"},"action":{"fromToken":{"address":"0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913","chainId":8453,"symbol":"USDC","decimals":6,"name":"USD Coin","coinKey":"USDC","logoURI":"https://raw.githubusercontent.com/trustwallet/assets/master/blockchains/ethereum/assets/0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48/logo.png","priceUSD":"0.9934400646","tags":["stablecoin"],"verificationStatus":"verified","verificationStatusBreakdown":[{"provider":"hypernative","result":"verified","providerResult":"accept"}]},"fromAmount":"100000000","toToken":{"address":"0xaf88d065e77c8cC2239327C5EDb3A432268e5831","chainId":42161,"symbol":"USDC","decimals":6,"name":"USD Coin","coinKey":"USDC","logoURI":"https://raw.githubusercontent.com/trustwallet/assets/master/blockchains/ethereum/assets/0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48/logo.png","priceUSD":"1.0009415714","tags":["stablecoin"],"verificationStatus":"verified","verificationStatusBreakdown":[{"provider":"hypernative","result":"verified","providerResult":"accept"}]},"fromChainId":8453,"toChainId":42161,"slippage":0.008733925462634257,"fromAddress":"0x8E57f7fdbC40C8C252e0FA4a0c2313cA8e055e21","toAddress":"0x8E57f7fdbC40C8C252e0FA4a0c2313cA8e055e21"},"estimate":{"tool":"polymerStandard","approvalAddress":"0x1231DEB6f5749EF6cE6943a275A1D3E7486F4EaE","toAmountMin":"99750000","toAmount":"99750000","fromAmount":"100000000","feeCosts":[{"name":"LIFI Fixed Fee","description":"Fixed LIFI fee, independent of any other fee","token":{"address":"0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913","chainId":8453,"symbol":"USDC","decimals":6,"name":"USD Coin","coinKey":"USDC","logoURI":"https://raw.githubusercontent.com/trustwallet/assets/master/blockchains/ethereum/assets/0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48/logo.png","priceUSD":"0.9934400646","tags":["stablecoin"],"verificationStatus":"verified","verificationStatusBreakdown":[{"provider":"hypernative","result":"verified","providerResult":"accept"}]},"amount":"250000","amountUSD":"0.2484","percentage":"0.0025","included":true,"feeSplit":{"lifiFee":"250000","integratorFee":"0","recipients":[{"name":"lifi","type":"FIXED","fee":"250000"}]}}],"gasCosts":[{"type":"SEND","price":"6233191","estimate":"253465","limit":"729505","amount":"1579895756815","amountUSD":"0.0021","token":{"address":"0x0000000000000000000000000000000000000000","chainId":8453,"symbol":"ETH","decimals":18,"name":"ETH","coinKey":"ETH","logoURI":"https://raw.githubusercontent.com/trustwallet/assets/master/blockchains/ethereum/assets/0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2/logo.png","priceUSD":"1358.44","tags":["major_asset"],"verificationStatus":"verified","verificationStatusBreakdown":[{"provider":"hypernative","result":"verified","providerResult":"accept"}]}}],"executionDuration":1080,"fromAmountUSD":"99.3440","toAmountUSD":"99.8439"},"includedSteps":[{"id":"2f3ced76-a470-4dd0-926f-df463698bcda","type":"protocol","action":{"fromChainId":8453,"fromAmount":"100000000","fromToken":{"address":"0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913","chainId":8453,"symbol":"USDC","decimals":6,"name":"USD Coin","coinKey":"USDC","logoURI":"https://raw.githubusercontent.com/trustwallet/assets/master/blockchains/ethereum/assets/0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48/logo.png","priceUSD":"0.9934400646","tags":["stablecoin"],"verificationStatus":"verified","verificationStatusBreakdown":[{"provider":"hypernative","result":"verified","providerResult":"accept"}]},"toChainId":8453,"toToken":{"address":"0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913","chainId":8453,"symbol":"USDC","decimals":6,"name":"USD Coin","coinKey":"USDC","logoURI":"https://raw.githubusercontent.com/trustwallet/assets/master/blockchains/ethereum/assets/0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48/logo.png","priceUSD":"0.9934400646","tags":["stablecoin"],"verificationStatus":"verified","verificationStatusBreakdown":[{"provider":"hypernative","result":"verified","providerResult":"accept"}]},"slippage":0.008733925462634257,"fromAddress":"0x1231DEB6f5749EF6cE6943a275A1D3E7486F4EaE","toAddress":"0x1231DEB6f5749EF6cE6943a275A1D3E7486F4EaE","integratorId":"route-or-refund"},"estimate":{"fromAmount":"100000000","toAmount":"99750000","toAmountMin":"99750000","tool":"feeCollection","approvalAddress":"0xDe2b920506EE931a6A2ABDF566526220214FBbAE","gasCosts":[{"type":"SEND","price":"6233191","estimate":"130000","limit":"569000","amount":"810314830000","amountUSD":"0.0011","token":{"address":"0x0000000000000000000000000000000000000000","chainId":8453,"symbol":"ETH","decimals":18,"name":"ETH","coinKey":"ETH","logoURI":"https://raw.githubusercontent.com/trustwallet/assets/master/blockchains/ethereum/assets/0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2/logo.png","priceUSD":"1358.44","tags":["major_asset"],"verificationStatus":"verified","verificationStatusBreakdown":[{"provider":"hypernative","result":"verified","providerResult":"accept"}]}}],"feeCosts":[{"name":"LIFI Fixed Fee","description":"Fixed LIFI fee, independent of any other fee","token":{"address":"0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913","chainId":8453,"symbol":"USDC","decimals":6,"name":"USD Coin","coinKey":"USDC","logoURI":"https://raw.githubusercontent.com/trustwallet/assets/master/blockchains/ethereum/assets/0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48/logo.png","priceUSD":"0.9934400646","tags":["stablecoin"],"verificationStatus":"verified","verificationStatusBreakdown":[{"provider":"hypernative","result":"verified","providerResult":"accept"}]},"amount":"250000","amountUSD":"0.2484","percentage":"0.0025","included":true,"feeSplit":{"lifiFee":"250000","integratorFee":"0","recipients":[{"name":"lifi","type":"FIXED","fee":"250000"}]}}],"executionDuration":0},"tool":"feeCollection","toolDetails":{"key":"feeCollection","name":"Integrator Fee","logoURI":"https://raw.githubusercontent.com/lifinance/types/main/src/assets/icons/protocols/feeCollection.svg"}},{"id":"520f7e40-c8e8-4eec-b065-2e5dc1a0cb9c","type":"cross","action":{"fromChainId":8453,"fromAmount":"99750000","fromToken":{"address":"0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913","chainId":8453,"symbol":"USDC","decimals":6,"name":"USD Coin","coinKey":"USDC","logoURI":"https://raw.githubusercontent.com/trustwallet/assets/master/blockchains/ethereum/assets/0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48/logo.png","priceUSD":"0.9934400646","tags":["stablecoin"],"verificationStatus":"verified","verificationStatusBreakdown":[{"provider":"hypernative","result":"verified","providerResult":"accept"}]},"toChainId":42161,"toToken":{"address":"0xaf88d065e77c8cC2239327C5EDb3A432268e5831","chainId":42161,"symbol":"USDC","decimals":6,"name":"USD Coin","coinKey":"USDC","logoURI":"https://raw.githubusercontent.com/trustwallet/assets/master/blockchains/ethereum/assets/0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48/logo.png","priceUSD":"1.0009415714","tags":["stablecoin"],"verificationStatus":"verified","verificationStatusBreakdown":[{"provider":"hypernative","result":"verified","providerResult":"accept"}]},"slippage":0.008733925462634257,"fromAddress":"0x1231DEB6f5749EF6cE6943a275A1D3E7486F4EaE","toAddress":"0x8E57f7fdbC40C8C252e0FA4a0c2313cA8e055e21","integratorId":"route-or-refund","destinationGasConsumption":"0"},"estimate":{"tool":"polymerStandard","fromAmount":"99750000","toAmount":"99750000","toAmountMin":"99750000","gasCosts":[{"type":"SEND","price":"6233191","estimate":"210000","limit":"673000","amount":"1308970110000","amountUSD":"0.0018","token":{"address":"0x0000000000000000000000000000000000000000","chainId":8453,"symbol":"ETH","decimals":18,"name":"ETH","coinKey":"ETH","logoURI":"https://raw.githubusercontent.com/trustwallet/assets/master/blockchains/ethereum/assets/0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2/logo.png","priceUSD":"1358.44","tags":["major_asset"],"verificationStatus":"verified","verificationStatusBreakdown":[{"provider":"hypernative","result":"verified","providerResult":"accept"}]}}],"executionDuration":1080,"approvalAddress":"0x1231DEB6f5749EF6cE6943a275A1D3E7486F4EaE","feeCosts":[]},"tool":"polymerStandard","toolDetails":{"key":"polymerStandard","name":"Polymer (Standard)","logoURI":"https://raw.githubusercontent.com/lifinance/types/main/src/assets/icons/bridges/polymer.svg"}}],"integrator":"route-or-refund","stepSimulation":{"status":"success","gasSource":"simulation"},"transactionRequest":{"value":"0x0","to":"0x1231DEB6f5749EF6cE6943a275A1D3E7486F4EaE","data":"0x17917a4e0000000000000000000000000000000000000000000000000000000000000060000000000000000000000000000000000000000000000000000000000000022000000000000000000000000000000000000000000000000000000000000004209539aca0d3d3cfc5086142ad7088163007cdfe601991c955b7942ed0eb707416000000000000000000000000000000000000000000000000000000000000014000000000000000000000000000000000000000000000000000000000000001800000000000000000000000000000000000000000000000000000000000000000000000000000000000000000833589fcd6edb6e08f4c7c32d4f71b54bda029130000000000000000000000008e57f7fdbc40c8c252e0fa4a0c2313ca8e055e210000000000000000000000000000000000000000000000000000000005f21070000000000000000000000000000000000000000000000000000000000000a4b100000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000f706f6c796d65725374616e646172640000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000f726f7574652d6f722d726566756e64000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000020000000000000000000000000de2b920506ee931a6a2abdf566526220214fbbae000000000000000000000000de2b920506ee931a6a2abdf566526220214fbbae000000000000000000000000833589fcd6edb6e08f4c7c32d4f71b54bda02913000000000000000000000000833589fcd6edb6e08f4c7c32d4f71b54bda029130000000000000000000000000000000000000000000000000000000005f5e10000000000000000000000000000000000000000000000000000000000000000e0000000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000a4332d746b000000000000000000000000833589fcd6edb6e08f4c7c32d4f71b54bda0291300000000000000000000000000000000000000000000000000000000000000400000000000000000000000000000000000000000000000000000000000000001000000000000000000000000c06ebbefd94032b85424d51906e2a335efae264b000000000000000000000000000000000000000000000000000000000003d09000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000007d00000000000000000000000008e57f7fdbc40c8c252e0fa4a0c2313ca8e055e2100000000000000000000000000000000000000000000000000000000000000e00000000000000000000000000000000000000000000000000000000000000000","from":"0x8E57f7fdbC40C8C252e0FA4a0c2313cA8e055e21","chainId":8453,"gasPrice":"0x5f1c67","gasLimit":"0xb21a1"},"transactionId":"0x9539aca0d3d3cfc5086142ad7088163007cdfe601991c955b7942ed0eb707416","recommendedSlippage":0.005}},
+  txByCase: {"breach-mxog7547":"0x15c678fd455aab6e2d1e4a0a4ec7176b240e757a4f04f2911470804f9a2ef89d","compliant-mxog7547":"0x29e0c0d6bc95bf440927c912e6057de48f628ed276a319771996bed36ba914d4"},
+};
+document.getElementById('contractAddr').textContent = CONFIG.contract;
+
+const fmtUsdc = raw => (Number(raw)/1e6).toFixed(4) + ' USDC';
+function renderQuote(q, label, live){
+  const e = q.estimate || q;
+  const gas = (e.gasCosts||[]).reduce((s,g)=>s+Number(g.amountUSD||0),0);
+  const fee = (e.feeCosts||[]).reduce((s,f)=>s+Number(f.amountUSD||0),0);
+  const rows = [
+    ['Source', label],
+    ['Tool / bridge', (q.toolDetails?.name || q.tool || '—') + (q.tool ? ` (${q.tool})` : '')],
+    ['Route', 'Base USDC → Arbitrum USDC'],
+    ['In', fmtUsdc(e.fromAmount) + ` ($${e.fromAmountUSD})`],
+    ['Out (expected)', fmtUsdc(e.toAmount) + ` ($${e.toAmountUSD})`],
+    ['Out (minimum)', fmtUsdc(e.toAmountMin)],
+    ['Gas + fees', '$' + (gas+fee).toFixed(4)],
+    ['ETA', e.executionDuration + 's'],
+  ];
+  document.getElementById('quoteKv').innerHTML = rows.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('');
+  const tag = document.getElementById('quoteTag');
+  tag.textContent = live ? 'LI.FI quote · LIVE' : 'LI.FI quote · verified snapshot';
+  tag.className = 'tag ' + (live ? 'live' : 'snap');
+}
+if (CONFIG.snapshotQuote) renderQuote(CONFIG.snapshotQuote.quote, 'snapshot fetched ' + CONFIG.snapshotQuote.fetched_at, false);
+
+document.getElementById('quoteBtn').addEventListener('click', async (ev) => {
+  const btn = ev.target; btn.disabled = true; btn.textContent = 'Fetching…';
+  const url = 'https://li.quest/v1/quote?' + new URLSearchParams({
+    fromChain:'8453', toChain:'42161',
+    fromToken:'0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913',
+    toToken:'0xaf88d065e77c8cC2239327C5EDb3A432268e5831',
+    fromAmount:'100000000',
+    fromAddress:'0x0000000000000000000000000000000000000001',
+    integrator:'route-or-refund',
+  });
+  try {
+    const res = await fetch(url);
+    if (!res.ok) throw new Error('HTTP ' + res.status + (res.status===429 ? ' (rate limited — snapshot shown)' : ''));
+    renderQuote(await res.json(), 'live li.quest/v1/quote', true);
+  } catch (err) {
+    if (CONFIG.snapshotQuote) renderQuote(CONFIG.snapshotQuote.quote, 'snapshot (' + err.message + ')', false);
+  } finally { btn.disabled = false; btn.textContent = 'Fetch live LI.FI quote'; }
+});
+
+function caseCard(c){
+  const v = c.verdict || {};
+  const cls = v.verdict === 'COMPLIANT' ? 'good' : v.verdict === 'BREACH' ? 'bad' : 'mid';
+  const flag = (name, ok) => `<span class="flag ${ok?'ok':'no'}">${ok?'✓':'✗'} ${name}</span>`;
+  const tx = CONFIG.txByCase[c.case_id];
+  const s = c.settlement || {};
+  const gen = wei => wei === undefined ? '—' : (Number(BigInt(wei))/1e18) + ' GEN';
+  return `<section class="card">
+    <span class="tag">${c.case_id} · ${c.status}</span>
+    <div class="verdict ${cls}" style="margin-top:10px">${v.verdict || 'PENDING'}${v.refund_percent!==undefined ? ` · ${v.refund_percent}% refund` : ''}</div>
+    <div class="flags">${flag('cost',v.cost_ok)}${flag('ETA',v.eta_ok)}${flag('output',v.output_ok)}${flag('route',v.route_ok)}</div>
+    <p>${v.reason || ''}</p>
+    <dl class="kv">
+      <dt>Mandate</dt><dd style="text-align:left">${c.mandate_text}</dd>
+      <dt>LI.FI tool</dt><dd>${c.evidence?.tool_name || c.evidence?.tool || '—'}</dd>
+      <dt>Evidence hash</dt><dd class="mono">${(c.evidence_hash||'').slice(0,18)}…</dd>
+      <dt>Refund → principal</dt><dd>${gen(s.refund_to_principal_wei)}</dd>
+      <dt>Paid → executor</dt><dd>${gen(s.paid_to_executor_wei)}</dd>
+      ${tx ? `<dt>Adjudication tx</dt><dd class="mono"><a href="${CONFIG.explorerTx}${tx}" target="_blank" rel="noreferrer">${tx.slice(0,18)}…</a> (FINALIZED)</dd>` : ''}
+    </dl></section>`;
+}
+function renderCases(cases, live){
+  document.getElementById('cases').innerHTML = cases.map(caseCard).join('');
+  const tag = document.getElementById('casesTag');
+  tag.textContent = live ? 'LIVE from Studionet' : 'verified finalized snapshot';
+  tag.className = 'tag ' + (live ? 'live' : 'snap');
+  const breach = cases.find(c=>c.case_id.startsWith('breach')) || cases[0];
+  if (breach) document.getElementById('mandateText').textContent = '“' + breach.mandate_text + '”';
+}
+if (CONFIG.snapshotCases?.length) renderCases(CONFIG.snapshotCases, false);
+
+(async () => {
+  try {
+    const { createClient, createAccount } = await import('https://esm.sh/genlayer-js@latest');
+    const { studionet } = await import('https://esm.sh/genlayer-js@latest/chains');
+    const client = createClient({ chain: studionet, account: createAccount() });
+    const raw = await client.readContract({ address: CONFIG.contract, functionName: 'list_cases', args: [] });
+    const cases = typeof raw === 'string' ? JSON.parse(raw) : raw;
+    if (Array.isArray(cases) && cases.length) renderCases(cases, true);
+  } catch (e) { /* snapshot already rendered and labelled */ }
+})();
+</script>
+</body>
+</html>
