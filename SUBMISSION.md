@@ -45,6 +45,6 @@ fallbacks. Agent usage: `SKILL.md`.
 **Honest limitations:** escrow is Studionet test GEN (the executor fee — that
 fee-escrow court is the product); the LI.FI quote is committed as hash-bound
 evidence and the underlying swap is not executed with real funds in this
-demo. Demo UI wordmarks are text/SVG; official logos go in the final video.
+demo.
 
-**Demo video:** [45s video link — to add before submitting]
+**Demo video:** [44s video link — to add before submitting]
