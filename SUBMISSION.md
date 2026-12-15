@@ -42,6 +42,8 @@ fallbacks. Agent usage: `SKILL.md`.
 
 **Repository:** https://github.com/YousufAziz1/RouteOrRefund
 
+**Live demo:** https://route-or-refund.vercel.app
+
 **Honest limitations:** escrow is Studionet test GEN (the executor fee — that
 fee-escrow court is the product); the LI.FI quote is committed as hash-bound
 evidence and the underlying swap is not executed with real funds in this

@@ -25,9 +25,9 @@ principal agent that pays a router agent has no neutral court when the route
 quietly breaches its cost/ETA/output limits.
 
 - **Contract (GenLayer Studionet):** `0xB191fb1936FE0615d0C6CbFfeC657aF488819ebd`
-- **Demo interface:** `frontend/index.html` (static, Vercel-deployable; live
-  LI.FI quote fetch client-side + live Studionet case reads, with labelled
-  verified-snapshot fallbacks)
+- **Live demo:** https://route-or-refund.vercel.app (`frontend/index.html`;
+  live LI.FI quote fetch client-side + live Studionet case reads, with
+  labelled verified-snapshot fallbacks)
 - **Agent skill:** `SKILL.md`
 - **On-chain proof:** `ONCHAIN_PROOF.md`
 
