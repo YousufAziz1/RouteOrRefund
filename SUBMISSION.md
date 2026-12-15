@@ -49,4 +49,4 @@ fee-escrow court is the product); the LI.FI quote is committed as hash-bound
 evidence and the underlying swap is not executed with real funds in this
 demo.
 
-**Demo video:** [44s video link — to add before submitting]
+**Demo video:** https://x.com/yousufaziz00/status/2132767985987379528
